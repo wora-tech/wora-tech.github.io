@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://wora-tech.goatcounter.com; font-src 'self'; connect-src 'self' https://wora-tech.goatcounter.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://wora-tech.goatcounter.com; font-src 'self'; connect-src 'self' https://wora-tech.goatcounter.com https://brylghywkkoyiwchwnhp.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>WORA Tech · Développement de logiciels sur mesure</title>
 <meta name="description" content="WORA Tech développe des applications Android, des logiciels Windows et des applications web sur mesure à Pointe-Noire, pour les entreprises, écoles, associations et particuliers.">
@@ -274,19 +274,23 @@
       <div class="quote">
         <form class="qform" id="devis" action="#contact" novalidate>
           <h3>Demander un devis</h3>
-          <p class="hint">Remplissez ces trois champs, puis envoyez votre demande sur WhatsApp ou par e-mail. Le message est rédigé pour vous.</p>
+          <p class="hint">Remplissez ce formulaire et envoyez-le directement. Nous vous recontactons sous 48 heures ouvrées. Vous préférez écrire vous-même ? Utilisez WhatsApp ou l'e-mail.</p>
           <div class="f2">
             <label>Votre nom<input name="nom" autocomplete="name" required minlength="2" maxlength="80" placeholder="Ex. Jean Mbemba" aria-describedby="err-nom"><span class="ferr" id="err-nom" hidden>Indiquez votre nom (2 caractères minimum).</span></label>
             <label>Type de projet<select name="type" required aria-describedby="err-type"><option value="">Choisir…</option><option>Application Android</option><option>Logiciel Windows</option><option>Application web</option><option>ERP Dolibarr</option><option>Réseau ou sécurité</option><option>Je ne sais pas encore</option></select><span class="ferr" id="err-type" hidden>Choisissez un type de projet.</span></label>
           </div>
+          <label>Téléphone ou e-mail pour vous répondre<input name="contact" autocomplete="tel" inputmode="text" required minlength="5" maxlength="120" placeholder="Ex. 06 123 45 67 ou nom@exemple.com" aria-describedby="err-contact"><span class="ferr" id="err-contact" hidden>Indiquez un numéro de téléphone ou une adresse e-mail valide.</span></label>
           <label>Votre besoin<textarea name="besoin" rows="4" required minlength="15" maxlength="1500" placeholder="Ex. Je veux suivre les ventes et le stock de ma boutique, sur un ordinateur et un téléphone." aria-describedby="err-besoin"></textarea><span class="ferr" id="err-besoin" hidden>Décrivez votre besoin en une ou deux phrases (15 caractères minimum).</span></label>
+          <label class="consent"><input type="checkbox" name="consentement" value="oui" required aria-describedby="err-consentement"><span>J'accepte que WORA Tech enregistre ces informations pour répondre à ma demande de devis. Elles sont conservées 3 ans au plus et je peux en demander la suppression à tout moment (<a href="/confidentialite.html#donnees">en savoir plus</a>).</span></label><span class="ferr" id="err-consentement" hidden>Cochez la case pour que nous puissions enregistrer votre demande.</span>
           <div class="hp" aria-hidden="true"><label>Laissez ce champ vide<input name="site_web" tabindex="-1" autocomplete="off"></label></div>
           <p class="err" id="err" role="alert" hidden>Merci de corriger les champs signalés.</p>
+          <p class="ok" id="ok" role="status" hidden></p>
           <div class="fbtn">
+            <button class="btn btn-primary" type="submit" value="db" id="btn-envoyer">Envoyer la demande</button>
             <button class="btn btn-wa" type="submit" value="wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.4-.3z"/></svg>Envoyer sur WhatsApp</button>
             <button class="btn btn-line" type="submit" value="mail">Envoyer par e-mail</button>
           </div>
-          <p class="fnote">Vos informations servent uniquement à répondre à votre demande. Voir notre <a href="/confidentialite.html">politique de confidentialité</a>.</p>
+          <p class="fnote">Vos informations servent uniquement à répondre à votre demande, jamais à de la publicité. Voir notre <a href="/confidentialite.html">politique de confidentialité</a>.</p>
         </form>
       <div class="contacts side">
         <a class="ct" href="https://wa.me/242066629208?text=Bonjour%20WORA%20Tech%2C%20j%27ai%20un%20projet%20de%20logiciel." target="_blank" rel="noopener"><span class="ic wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.4-.3z"/></svg></span><div><small>WhatsApp</small><b>+242 06 662 92 08</b><span>Écrire sur WhatsApp</span></div></a>

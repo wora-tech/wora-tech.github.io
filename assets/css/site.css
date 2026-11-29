@@ -300,3 +300,8 @@ body.has-cookie .wa-float{display:none}
 .nf h1{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-top:12px}
 .nf p{color:var(--muted);margin:12px auto 0;max-width:48ch}
 .nf .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.qform label.consent{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;color:var(--muted);line-height:1.5}
+.qform label.consent input{width:20px;height:20px;min-height:0;flex:0 0 20px;margin-top:2px;padding:0;accent-color:var(--royal)}
+.qform label.consent a{color:var(--royal)}
+.ok{color:#05603A;background:#ECFDF3;border:1px solid #ABEFC6;border-radius:10px;padding:12px 14px;font-size:15px;font-weight:600}
+.btn[disabled]{opacity:.6;cursor:wait}
