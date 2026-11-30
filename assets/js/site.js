@@ -10,6 +10,9 @@
   }
   var WA = '242066629208';
   var MAIL = 'welcomolsen@gmail.com';
+  // Supabase : la clé publique ne permet QUE d'ajouter une demande (sécurité RLS côté base).
+  var SB_URL = 'https://brylghywkkoyiwchwnhp.supabase.co';
+  var SB_KEY = 'sb_publishable_5zbIafZN9MMCtOLgn4OXjw_FcctNQhv'; // clé publique, sans danger
   var GC_URL = 'https://wora-tech.goatcounter.com/count';
   var KEY = 'wora-consent';
   var MAX_AGE = 1000 * 60 * 60 * 24 * 180; // on redemande au bout de 6 mois
@@ -91,8 +94,16 @@
   var rules = {
     nom: function (v) { return v.length >= 2 && v.length <= 80 && /[A-Za-zÀ-ÿ]/.test(v); },
     type: function (v) { return v.length > 0; },
-    besoin: function (v) { return v.length >= 15 && v.length <= 1500; }
+    besoin: function (v) { return v.length >= 15 && v.length <= 1500; },
+    contact: function (v) {
+      if (via !== 'db' && v === '') return true; // facultatif pour WhatsApp / e-mail
+      return v.length <= 120 && (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || v.replace(/\D/g, '').length >= 8);
+    },
+    consentement: function () { return via !== 'db' || f.elements.consentement.checked; }
   };
+  var ok = document.getElementById('ok');
+  var sendBtn = document.getElementById('btn-envoyer');
+  if (!SB_URL || !SB_KEY) { if (sendBtn) sendBtn.hidden = true; via = 'wa'; }
   function check(n) {
     var el = f.elements[n];
     var ok = rules[n](el.value.trim());
@@ -103,25 +114,58 @@
   }
   Object.keys(rules).forEach(function (n) {
     var el = f.elements[n];
-    el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') check(n); });
+    el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', function () { if (el.getAttribute('aria-invalid') === 'true') check(n); });
   });
   f.querySelectorAll('button[type=submit]').forEach(function (b) {
     b.addEventListener('click', function () { via = b.value; });
   });
+  function sendToBase() {
+    sendBtn.disabled = true;
+    sendBtn.textContent = 'Envoi en cours…';
+    ok.hidden = true;
+    var body = {
+      nom: f.elements.nom.value.trim(),
+      contact: f.elements.contact.value.trim(),
+      type_projet: f.elements.type.value,
+      besoin: f.elements.besoin.value.trim(),
+      consentement: true,
+      page: location.pathname
+    };
+    fetch(SB_URL + '/rest/v1/demandes_devis', {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      f.reset();
+      ok.textContent = 'Merci, votre demande est bien envoyée. Nous vous recontactons sous 48 heures ouvrées.';
+      ok.hidden = false;
+      ok.focus && ok.setAttribute('tabindex', '-1'); ok.focus();
+    }).catch(function () {
+      err.textContent = 'L\'envoi n\'a pas abouti. Réessayez dans un instant, ou envoyez votre demande sur WhatsApp.';
+      err.hidden = false;
+    }).then(function () {
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'Envoyer la demande';
+    });
+  }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
+    err.textContent = 'Merci de corriger les champs signalés.';
     var bad = Object.keys(rules).filter(function (n) { return !check(n); });
     err.hidden = bad.length === 0;
     if (bad.length) { f.elements[bad[0]].focus(); return; }
     // anti-spam : champ piège rempli ou envoi en moins de 3 secondes = robot
     if (f.elements.site_web.value || Date.now() - started < 3000) return;
-    var t = 'Bonjour WORA Tech,\n\nJe m\'appelle ' + f.elements.nom.value.trim() +
-      '.\nType de projet : ' + f.elements.type.value +
-      '\n\nMon besoin :\n' + f.elements.besoin.value.trim() +
-      '\n\nMerci de me recontacter pour un devis.';
     if (window.goatcounter && goatcounter.count) {
       try { goatcounter.count({ path: 'devis-' + via, title: 'Demande de devis', event: true }); } catch (x) {}
     }
+    if (via === 'db') { sendToBase(); return; }
+    var t = 'Bonjour WORA Tech,\n\nJe m\'appelle ' + f.elements.nom.value.trim() +
+      '.\nType de projet : ' + f.elements.type.value +
+      '\n\nMon besoin :\n' + f.elements.besoin.value.trim() +
+      (f.elements.contact.value.trim() ? '\nPour me répondre : ' + f.elements.contact.value.trim() : '') +
+      '\n\nMerci de me recontacter pour un devis.';
     if (via === 'mail') {
       location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Demande de devis : ' + f.elements.type.value) + '&body=' + encodeURIComponent(t);
     } else {
