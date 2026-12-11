@@ -1,8 +1,8 @@
 /* WORA Tech : formulaire de devis, bandeau de consentement et mesure d'audience */
 (function () {
   'use strict';
-  // anti-clickjacking : GitHub Pages ne permet pas l'en-tête frame-ancestors,
-  // donc on refuse d'être affiché dans le cadre d'un autre site.
+  // anti-clickjacking (doublé par l'en-tête frame-ancestors du .htaccess sur OVH) :
+  // on refuse d'être affiché dans le cadre d'un autre site.
   if (window.top !== window.self) {
     try { window.top.location.replace(window.self.location.href); }
     catch (e) { document.documentElement.style.display = 'none'; }
