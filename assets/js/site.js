@@ -9,7 +9,7 @@
     return;
   }
   var WA = '242066629208';
-  var MAIL = 'welcomolsen@gmail.com';
+  var MAIL = 'contact@wora-tech.com';
   // Supabase : la clé publique ne permet QUE d'ajouter une demande (sécurité RLS côté base).
   var SB_URL = 'https://brylghywkkoyiwchwnhp.supabase.co';
   var SB_KEY = 'sb_publishable_5zbIafZN9MMCtOLgn4OXjw_FcctNQhv'; // clé publique, sans danger
