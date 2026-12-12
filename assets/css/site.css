@@ -472,6 +472,7 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:3px;background
 .svc-cta{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:14.5px;font-weight:800;color:var(--royal);text-decoration:none}
 .svc-cta svg{width:16px;height:16px;transition:transform .25s var(--ease)}
 .svc-cta:hover svg,.svc-cta:focus-visible svg{transform:translateX(3px)}
+.svc .svc-cta{margin-top:auto;padding-top:8px}
 .mini .svc-cta{margin-top:8px;font-size:13.5px}
 .bar span,.f-win .bar{font-size:12.5px}
 @media (max-width:720px){
