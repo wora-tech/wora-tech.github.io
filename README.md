@@ -1,7 +1,7 @@
 # WORA Tech
 
 Site vitrine WORA Tech. Adresse officielle : https://wora-tech.com (hébergement OVH « Perso »).
-Le dépôt reste publié sur https://wora-tech.github.io/ en attendant la mise en ligne chez OVH.
+L'ancienne adresse https://wora-tech.github.io/ reste publiée par GitHub Pages et renvoie Google vers wora-tech.com.
 
 - `index.html` : page d'accueil
 - `confidentialite.html`, `conditions.html` : pages légales
@@ -13,8 +13,9 @@ Le dépôt reste publié sur https://wora-tech.github.io/ en attendant la mise e
 
 ## Mise en ligne sur OVH
 
-Envoyer dans le dossier `www/` de l'hébergement (FTP ou explorateur OVH) tout le contenu du dépôt
-sauf `.git/`, `supabase/` et `README.md`. Les fichiers commençant par un point (`.htaccess`,
-`.well-known/`) doivent être envoyés aussi : activer l'affichage des fichiers cachés dans le logiciel FTP.
+L'hébergement OVH est relié à ce dépôt (Multisite › Git, branche `main`, dossier `www`).
+Un webhook GitHub prévient OVH à chaque push sur `main` : toute modification fusionnée est en ligne
+sur https://wora-tech.com en quelques minutes, sans FTP. En cas de souci : OVH › Multisite › … ›
+« Informations du dernier déploiement », ou « Déployer Git » pour relancer à la main.
 
 Aucune clé ni aucun secret ne doit être placé dans ce dépôt : tout ce qui est ici est public.

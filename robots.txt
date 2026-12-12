@@ -1,3 +1,4 @@
+# WORA Tech · https://wora-tech.com
 User-agent: *
 Allow: /
 Disallow: /404.html
