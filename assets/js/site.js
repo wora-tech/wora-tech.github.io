@@ -173,3 +173,68 @@
     }
   });
 })();
+
+/* WORA Tech : animations d'apparition et en-tête au défilement */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  root.classList.add('js');
+  var top = document.querySelector('header.top');
+  if (top && !top.querySelector('.progress')) {
+    var bar = document.createElement('span');
+    bar.className = 'progress';
+    bar.setAttribute('aria-hidden', 'true');
+    top.appendChild(bar);
+  }
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      if (top) top.classList.toggle('scrolled', window.scrollY > 8);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // lien du menu actif selon la section affichée
+  var links = Array.prototype.slice.call(document.querySelectorAll('.top nav a[href^="#"]'));
+  if ('IntersectionObserver' in window && links.length) {
+    var map = {};
+    links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) map[s.id] = a; });
+    var seen = {};
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+      var cur = null;
+      Object.keys(map).forEach(function (id) { if (seen[id]) cur = id; });
+      links.forEach(function (l) { l.removeAttribute('aria-current'); });
+      if (cur) map[cur].setAttribute('aria-current', 'true');
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(map).forEach(function (id) { spy.observe(document.getElementById(id)); });
+  }
+
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // groupes animés en cascade : chaque enfant arrive avec un léger décalage
+  var groups = ['.sec-head', '.cards3', '.also', '.case', '.more', '.tgrid', '.steps', '.grid6', '.cta', '.quote', '.cta-line', '.more-h', '.doc', '.toc'];
+  var items = [];
+  groups.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (g) {
+      var kids = g.matches('.sec-head,.cards3,.also,.more,.tgrid,.steps,.grid6') ? g.children : [g];
+      Array.prototype.forEach.call(kids, function (el, i) {
+        el.classList.add('rv');
+        el.style.setProperty('--d', Math.min(i, 5) * 0.09 + 's');
+        items.push(el);
+      });
+      if (g.matches('.steps')) items.push(g);
+    });
+  });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  items.forEach(function (el) { io.observe(el); });
+})();
