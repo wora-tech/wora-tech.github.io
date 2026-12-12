@@ -19,7 +19,7 @@ create table public.demandes_devis (
                   check (statut in ('nouvelle','en_cours','devis_envoye','classee')),
   notifie_le    timestamptz
 );
-comment on table public.demandes_devis is 'Demandes de devis du site wora-tech.github.io (conservées 3 ans max).';
+comment on table public.demandes_devis is 'Demandes de devis du site wora-tech.com (conservées 3 ans max).';
 
 alter table public.demandes_devis enable row level security;
 
