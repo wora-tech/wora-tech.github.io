@@ -1,6 +1,11 @@
 /* WORA Tech : formulaire de devis, bandeau de consentement et mesure d'audience */
 (function () {
   'use strict';
+  // ancienne adresse GitHub Pages : on renvoie vers le domaine officiel
+  if (location.hostname === 'wora-tech.github.io') {
+    location.replace('https://wora-tech.com' + location.pathname + location.search + location.hash);
+    return;
+  }
   // anti-clickjacking (doublé par l'en-tête frame-ancestors du .htaccess sur OVH) :
   // on refuse d'être affiché dans le cadre d'un autre site.
   if (window.top !== window.self) {
@@ -51,9 +56,9 @@
     banner.setAttribute('aria-describedby', 'cookie-d');
     banner.hidden = true;
     banner.innerHTML =
-      '<h2 id="cookie-t">Votre choix pour la mesure d’audience</h2>' +
-      '<p id="cookie-d">Avec votre accord, nous comptons les visites de façon anonyme avec GoatCounter, sans cookie publicitaire ni suivi d’une page à l’autre. ' +
-      'Refuser ne change rien à l’utilisation du site. <a href="/confidentialite.html#cookies">En savoir plus</a></p>' +
+      '<h2 id="cookie-t">Mesure d’audience</h2>' +
+      '<p id="cookie-d">Nous aimerions compter les visites de façon anonyme (GoatCounter, sans cookie publicitaire). ' +
+      'Refuser ne change rien au site. <a href="/confidentialite.html#cookies">En savoir plus</a></p>' +
       '<div class="row"><button type="button" class="btn btn-line" data-c="non">Refuser</button>' +
       '<button type="button" class="btn btn-primary" data-c="oui">Accepter</button></div>';
     banner.addEventListener('click', function (e) {
@@ -88,6 +93,15 @@
   /* ---------- formulaire de devis ---------- */
   var f = document.getElementById('devis');
   if (!f || f.tagName !== 'FORM') return;
+  // « Demander un devis » depuis une carte de service : type de projet pré-rempli
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-type]');
+    if (!a) return;
+    var sel = f.elements.type, t = a.getAttribute('data-type');
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].text === t) { sel.selectedIndex = i; sel.setAttribute('aria-invalid', 'false'); break; }
+    }
+  });
   var err = document.getElementById('err');
   var via = 'wa';
   var started = Date.now();
