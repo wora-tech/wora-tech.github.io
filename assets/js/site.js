@@ -109,9 +109,13 @@
     nom: function (v) { return v.length >= 2 && v.length <= 80 && /[A-Za-zÀ-ÿ]/.test(v); },
     type: function (v) { return v.length > 0; },
     besoin: function (v) { return v.length >= 15 && v.length <= 1500; },
-    contact: function (v) {
-      if (via !== 'db' && v === '') return true; // facultatif pour WhatsApp / e-mail
-      return v.length <= 120 && (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || v.replace(/\D/g, '').length >= 8);
+    telephone: function (v) {
+      if (v === '') return via !== 'db' || f.elements.email.value.trim() !== '';
+      return v.length <= 30 && v.replace(/\D/g, '').length >= 8 && /^[\d\s+().-]+$/.test(v);
+    },
+    email: function (v) {
+      if (v === '') return via !== 'db' || f.elements.telephone.value.trim() !== '';
+      return v.length <= 120 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
     },
     consentement: function () { return via !== 'db' || f.elements.consentement.checked; }
   };
@@ -128,7 +132,11 @@
   }
   Object.keys(rules).forEach(function (n) {
     var el = f.elements[n];
-    el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', function () { if (el.getAttribute('aria-invalid') === 'true') check(n); });
+    el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', function () {
+      if (el.getAttribute('aria-invalid') === 'true') check(n);
+      var other = n === 'telephone' ? 'email' : n === 'email' ? 'telephone' : null;
+      if (other && f.elements[other].getAttribute('aria-invalid') === 'true') check(other);
+    });
   });
   f.querySelectorAll('button[type=submit]').forEach(function (b) {
     b.addEventListener('click', function () { via = b.value; });
@@ -139,7 +147,8 @@
     ok.hidden = true;
     var body = {
       nom: f.elements.nom.value.trim(),
-      contact: f.elements.contact.value.trim(),
+      telephone: f.elements.telephone.value.trim() || null,
+      email: f.elements.email.value.trim() || null,
       type_projet: f.elements.type.value,
       besoin: f.elements.besoin.value.trim(),
       consentement: true,
@@ -178,7 +187,8 @@
     var t = 'Bonjour WORA Tech,\n\nJe m\'appelle ' + f.elements.nom.value.trim() +
       '.\nType de projet : ' + f.elements.type.value +
       '\n\nMon besoin :\n' + f.elements.besoin.value.trim() +
-      (f.elements.contact.value.trim() ? '\nPour me répondre : ' + f.elements.contact.value.trim() : '') +
+      (f.elements.telephone.value.trim() ? '\nMon téléphone : ' + f.elements.telephone.value.trim() : '') +
+      (f.elements.email.value.trim() ? '\nMon e-mail : ' + f.elements.email.value.trim() : '') +
       '\n\nMerci de me recontacter pour un devis.';
     if (via === 'mail') {
       location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Demande de devis : ' + f.elements.type.value) + '&body=' + encodeURIComponent(t);
