@@ -484,3 +484,11 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:3px;background
   .cookie .row{flex-wrap:nowrap;gap:8px}
   .cookie .btn{min-height:42px;flex:1 1 0;padding:0 12px}
 }
+/* v24 : photos des services (libres de droits, Unsplash) */
+.svc-img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;background:var(--tint)}
+.svc>.svc-img{border-bottom:1px solid var(--line)}
+.mini{flex-wrap:wrap;overflow:hidden}
+.mini>.svc-img{flex:0 0 calc(100% + 48px);margin:-22px -24px 4px;max-width:none;width:calc(100% + 48px);aspect-ratio:3/1;border-bottom:1px solid var(--line)}
+.mini>div{flex:1;min-width:0}
+.mini.wide>.svc-img{aspect-ratio:5/1}
+@media (max-width:720px){.mini.wide>.svc-img{aspect-ratio:3/1}}
