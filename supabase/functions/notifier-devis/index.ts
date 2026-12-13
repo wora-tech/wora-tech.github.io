@@ -1,6 +1,6 @@
 // WORA Tech : envoie un e-mail à chaque nouvelle demande de devis.
 // Appelée uniquement par la base (déclencheur apres_ajout_demande), avec un secret partagé.
-// Secrets attendus : RESEND_API_KEY, NOTIF_EMAIL. Le secret partagé est dans le coffre (Vault) de la base.
+// Secrets attendus : RESEND_API_KEY, NOTIF_EMAIL (copie facultative ; contact@wora-tech.com reçoit toujours). Le secret partagé est dans le coffre (Vault) de la base.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const esc = (s: string) =>
@@ -19,7 +19,13 @@ Deno.serve(async (req) => {
   if (error || !d) return new Response("Demande introuvable", { status: 404 });
   if (d.notifie_le) return new Response("Déjà notifiée", { status: 200 });
 
-  const isMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.contact);
+  const mailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const replyTo = d.email ?? (d.contact && mailRe.test(d.contact) ? d.contact : null);
+  const tel = d.telephone ?? (d.contact && !mailRe.test(d.contact) ? d.contact : null);
+  const chiffres = tel ? tel.replace(/\D/g, "").replace(/^00/, "") : "";
+  const waNum = chiffres.length === 9 ? "242" + chiffres : chiffres; // 06 xxx xx xx -> 24206xxxxxxx
+  const ligne = (label: string, v: string | null, href?: string) =>
+    v ? `<p><b>${label} :</b> ${href ? `<a href="${esc(href)}">${esc(v)}</a>` : esc(v)}</p>` : "";
   const quand = new Date(d.cree_le).toLocaleString("fr-FR", { timeZone: "Africa/Brazzaville" });
   const html = `
   <div style="font-family:Arial,sans-serif;max-width:560px;color:#0b1530">
@@ -28,7 +34,9 @@ Deno.serve(async (req) => {
     </div>
     <div style="border:1px solid #dfe5f0;border-top:0;padding:18px 22px;border-radius:0 0 12px 12px">
       <p><b>Nom :</b> ${esc(d.nom)}</p>
-      <p><b>Pour répondre :</b> ${esc(d.contact)}</p>
+      ${ligne("Téléphone", tel, tel ? `tel:${tel.replace(/[^\d+]/g, "")}` : undefined)}
+      ${tel && waNum.length >= 8 ? `<p><a href="https://wa.me/${waNum}">Répondre sur WhatsApp</a></p>` : ""}
+      ${ligne("E-mail", replyTo, replyTo ? `mailto:${replyTo}` : undefined)}
       <p><b>Type de projet :</b> ${esc(d.type_projet)}</p>
       <p><b>Besoin :</b><br>${esc(d.besoin).replace(/\n/g, "<br>")}</p>
     </div>
@@ -38,11 +46,11 @@ Deno.serve(async (req) => {
     method: "POST",
     headers: { Authorization: `Bearer ${Deno.env.get("RESEND_API_KEY")}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: "WORA Tech <onboarding@resend.dev>",
-      to: [Deno.env.get("NOTIF_EMAIL")],
+      from: "WORA Tech <devis@wora-tech.com>",
+      to: [...new Set(["contact@wora-tech.com", Deno.env.get("NOTIF_EMAIL")].filter(Boolean))],
       subject: `Demande de devis : ${d.type_projet} (${d.nom})`,
       html,
-      ...(isMail ? { reply_to: d.contact } : {}),
+      ...(replyTo ? { reply_to: replyTo } : {}),
     }),
   });
   if (!r.ok) return new Response(`Resend : ${await r.text()}`, { status: 502 });
