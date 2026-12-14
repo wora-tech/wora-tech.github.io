@@ -508,3 +508,14 @@ img.logo{display:block;width:56px;height:56px;border-radius:14px;box-shadow:0 4p
 .faq details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
 .faq details p{padding:0 24px 22px;color:var(--muted);font-size:16px;max-width:760px}
 @media (max-width:720px){.faq summary{padding:18px;font-size:16px}.faq details p{padding:0 18px 18px}}
+
+/* v27 : page de remerciement */
+.merci .ok-ic{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--royal),var(--sky));color:#fff;box-shadow:0 18px 40px -18px rgba(4,54,177,.7);animation:rise .9s var(--ease) both}
+.merci .ok-ic svg{width:42px;height:42px}
+.merci h1{margin-top:22px}
+.merci .next{list-style:none;counter-reset:n;margin:30px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:760px;text-align:left}
+.merci .next li{counter-increment:n;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 18px 60px;position:relative;font-size:15px}
+.merci .next li::before{content:counter(n);position:absolute;left:18px;top:18px;width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--royal);font-weight:800;display:grid;place-items:center}
+.merci .next b{display:block;color:var(--ink)}
+.merci .next span{color:var(--muted)}
+@media (max-width:720px){.merci .next{grid-template-columns:1fr}.merci .actions .btn{flex:1 1 100%}}
