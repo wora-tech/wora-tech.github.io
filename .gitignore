@@ -1,0 +1,8 @@
+# Secrets et fichiers locaux : jamais dans le dépôt (tout ici est public)
+.env
+.env.*
+*.pem
+*.key
+supabase/.temp/
+.DS_Store
+Thumbs.db
