@@ -492,3 +492,8 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:3px;background
 .mini>div{flex:1;min-width:0}
 .mini.wide>.svc-img{aspect-ratio:5/1}
 @media (max-width:720px){.mini.wide>.svc-img{aspect-ratio:3/1}}
+
+/* v25 : 2 cartes « Autres logiciels » avec vrais logos */
+.more.more-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+img.logo{display:block;width:56px;height:56px;border-radius:14px;box-shadow:0 4px 12px rgba(4,32,107,.18)}
+@media (max-width:620px){.more.more-2{grid-template-columns:1fr}}
