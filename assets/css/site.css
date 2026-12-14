@@ -497,3 +497,14 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:3px;background
 .more.more-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 img.logo{display:block;width:56px;height:56px;border-radius:14px;box-shadow:0 4px 12px rgba(4,32,107,.18)}
 @media (max-width:620px){.more.more-2{grid-template-columns:1fr}}
+
+/* v26 : FAQ */
+.faq{display:grid;gap:12px;max-width:900px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;transition:border-color .2s,box-shadow .2s}
+.faq details[open]{border-color:#C9D6EE;box-shadow:0 14px 30px -22px rgba(4,32,107,.45)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-weight:700;font-size:17px;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;border-right:2.5px solid var(--royal);border-bottom:2.5px solid var(--royal);transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+.faq details p{padding:0 24px 22px;color:var(--muted);font-size:16px;max-width:760px}
+@media (max-width:720px){.faq summary{padding:18px;font-size:16px}.faq details p{padding:0 18px 18px}}

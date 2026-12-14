@@ -242,11 +242,11 @@
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   // groupes animés en cascade : chaque enfant arrive avec un léger décalage
-  var groups = ['.sec-head', '.cards3', '.also', '.case', '.more', '.tgrid', '.steps', '.grid6', '.cta', '.quote', '.cta-line', '.more-h', '.doc', '.toc'];
+  var groups = ['.sec-head', '.cards3', '.also', '.case', '.more', '.tgrid', '.steps', '.grid6', '.cta', '.quote', '.cta-line', '.more-h', '.doc', '.toc', '.faq'];
   var items = [];
   groups.forEach(function (sel) {
     document.querySelectorAll(sel).forEach(function (g) {
-      var kids = g.matches('.sec-head,.cards3,.also,.more,.tgrid,.steps,.grid6') ? g.children : [g];
+      var kids = g.matches('.sec-head,.cards3,.also,.more,.tgrid,.steps,.grid6,.faq') ? g.children : [g];
       Array.prototype.forEach.call(kids, function (el, i) {
         el.classList.add('rv');
         el.style.setProperty('--d', Math.min(i, 5) * 0.09 + 's');

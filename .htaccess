@@ -15,8 +15,8 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP_HOST} ^www\.wora-tech\.com$ [NC]
   RewriteRule ^ https://wora-tech.com%{REQUEST_URI} [L,R=301]
   # Fichiers du dépôt qui ne doivent pas être publics
-  RewriteRule ^(supabase|\.git)(/|$) - [R=404,L]
-  RewriteRule ^README\.md$ - [R=404,L]
+  RewriteRule ^(supabase|\.git|\.github)(/|$) - [R=404,L]
+  RewriteRule ^(README\.md|\.gitignore)$ - [R=404,L]
 </IfModule>
 
 <IfModule mod_headers.c>
