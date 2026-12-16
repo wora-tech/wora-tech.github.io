@@ -161,9 +161,7 @@
     }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       f.reset();
-      ok.textContent = 'Merci, votre demande est bien envoyée. Nous vous recontactons sous 48 heures ouvrées.';
-      ok.hidden = false;
-      ok.focus && ok.setAttribute('tabindex', '-1'); ok.focus();
+      location.href = '/merci.html';
     }).catch(function () {
       err.textContent = 'L\'envoi n\'a pas abouti. Réessayez dans un instant, ou envoyez votre demande sur WhatsApp.';
       err.hidden = false;

@@ -14,7 +14,7 @@ from urllib.parse import urlparse, unquote
 
 RACINE = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 DOMAINE = "https://wora-tech.com"
-PAGES = ["index.html", "404.html", "confidentialite.html", "conditions.html"]
+PAGES = ["index.html", "404.html", "confidentialite.html", "conditions.html", "merci.html"]
 erreurs = []
 
 
